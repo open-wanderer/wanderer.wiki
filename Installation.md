@@ -138,4 +138,4 @@ wait
 No matter which installation method you chose, you should now be able to access wanderer on localhost:3000.
 
 ## Bootstrapping
-On the first launch, wanderer will create a rather large city index with over 270,000 entries in meilisearch. This process happens automatically but can take up to 2 minutes to finish. During this time the search functionality might not yet work properly. 
+On the first launch, wanderer will create a rather large city index with over 270,000 entries in meilisearch. This process happens automatically but can take up to 2 minutes to complete. During this time the search functionality might not yet work properly. 
