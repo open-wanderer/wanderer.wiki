@@ -1,5 +1,5 @@
 <h4 align="center">
-  <img src="web/static/svgs/logo_text_two_line_dark.svg" height="256" width="256">
+  <img src="../blob/main/web/static/svgs/logo_text_two_line_dark.svg" height="256" width="256">
 
   The trail catalogue that makes your GPS data searchable
 </h4>
