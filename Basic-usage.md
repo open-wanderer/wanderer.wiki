@@ -54,3 +54,8 @@ Clicking the "⋮" icon in the trail detail view allows you to perform one of th
 ## Lists
 
 Lists allow you to further organise your trails. Over at `/lists` you can create, update and delete your custom lists. To add a trail to a list use the context menu in the trail detail view (see above). Removing a trail from a list works the same way.
+
+## Profile
+
+Clicking on your user avatar or navigating to `/profile` will get you to your profile. Here you can choose your default location. This location will be focussed by default when you open the map. Furthermore, you can choose your preferred language and units of measurement here.
+You can also delete your account. This action is irreversible and will delete all trails associated with your account.
