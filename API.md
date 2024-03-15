@@ -2,6 +2,8 @@
 
 By using PocketBase as a backend wanderer comes with a fully functional API out of the box. By default, you can reach the PocketBase admin dashboard on http://localhost:8090/_/. Upon your first visit, you will need to create a new admin account. 
 
+![Screenshot of PocketBase](https://github.com/Flomp/wanderer/blob/main/docs/imgs/pocketbase.png)
+
 ## Collections
 wanderer's backend consists of 6 collections (aka tables):
 1. users
