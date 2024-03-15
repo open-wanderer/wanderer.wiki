@@ -1,7 +1,7 @@
 # Configuration
 
 ## meilisearch
-wanderer requires the `MEILI_MASTER_KEY`environment variable to be set. Ensure that you change it to a unique secure value before deploying wanderer in a production environment. For the first start of wanderer, the `MEILI_HTTP_PAYLOAD_SIZE_LIMIT` must be set to at least `150 Mb` so that the [bootstrapping operation](https://github.com/Flomp/wanderer/wiki/Installation#bootstrapping) can complete successfully.
+wanderer requires the `MEILI_MASTER_KEY`environment variable to be set. Ensure that you change it to a unique secure value before deploying wanderer in a production environment.
 
 meilisearch comes with a wide variety of other options that you can configure at launch. Head over to their [documentation](https://www.meilisearch.com/docs/learn/configuration/instance_options) to learn more.
 
