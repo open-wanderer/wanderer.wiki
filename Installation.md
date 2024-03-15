@@ -92,7 +92,13 @@ While not recommended it is absolutely possible to install wanderer from source.
 3. node >= 18.17.0 installed
 
 ### meilisearch
-wanderer uses meilisearch without any further modifications. As a result, you can simply head over to [their website](https://www.meilisearch.com/docs/learn/getting_started/installation) and follow the instructions for your preferred platform. We assume that you put the binary in a directory named `wanderer/search`. If you did not, adapt the launch script below accordingly.
+wanderer uses meilisearch without any further modifications. As a result, you can simply head over to [their website](https://www.meilisearch.com/docs/learn/getting_started/installation) and follow the instructions for your preferred platform. We assume that you put the binary in the `wanderer/search` directory. If you did not, adapt the launch script below accordingly.
+
+Furthermore, you will need to import the cities index manually. To do so launch meilisearch once with `--import-dump` parameter:
+```bash
+./meilisearch --import-dump wanderer/search/migrations/migration.dump
+```
+Wait for the process to finish and terminate meilisearch afterwards.
 
 ### PocketBase
 wanderer uses a slightly modified version of the PocketBase backend framework. As a result, you will need to build the PocketBase binary first.
