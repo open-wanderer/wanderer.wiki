@@ -12,7 +12,7 @@ Click on the "+ New Trail" button in the top right corner next to your user avat
 
 > Setting the "Public" switch to on will allow other users to see your trail.
 
-In the "Waypoints" section you will find the waypoints wanderer added automatically when parsing your file. You can edit or delete them via their respective context menu. If you wish you can also add additional waypoints.
+In the "Waypoints" section you will find the waypoints wanderer added automatically when parsing your file. You can edit or delete them via their respective context menu. If you wish you can also add additional waypoints. You can change the icon of a waypoint. All valid icon values can be found [here](https://fontawesome.com/search?q=hik&o=r&m=free).
 
 wanderer allows you to add one or multiple photos to your trail. Simply import them from your computer. Once imported you can choose to make a photo the trail's thumbnail by hovering over it and clicking the "Make thumbnail" button. 
 
@@ -34,4 +34,23 @@ This view is available at `/map`. Here you can see all your trails on an interac
 Both views offer a filter panel which you can use to search and filter your trail list to match exactly what you are looking for.
 
 ## Trail detail view
+Clicking on a trail card will bring you to the detail view. Here you can inspect the details of your trail.  There are two different views.
 
+### Overview
+The overview features only a small map to the right side allowing you to focus more on the written data like the description or the waypoints.
+
+### Map view
+The map view features a large map with an elevation profile at the bottom. The trail is coloured with a gradient as a function of height.
+
+### Context menu
+Clicking the "⋮" icon in the trail detail view allows you to perform one of the following actions:
+1. Switch between views (see above)
+2. Get directions to the start point of your trail on Google Maps
+3. Download the GPX file attached to your trail
+4. Add the trail to a list or remove it from one (see below)
+5. Edit the trail
+6. Delete the trail
+
+## Lists
+
+Lists allow you to further organise your trails. Over at `/lists` you can create, update and delete your custom lists. To add a trail to a list use the context menu in the trail detail view (see above). Removing a trail from a list works the same way.
