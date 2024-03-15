@@ -21,7 +21,7 @@ x-common-env: &cenv
 services:
   search:
     container_name: wanderer-search
-    build: ./search
+    image: flomp/wanderer-search
     environment:
       <<: *cenv
       MEILI_NO_ANALYTICS: true
@@ -31,14 +31,19 @@ services:
       - wanderer
     volumes:
       - ./data/data.ms:/meili_data/data.ms
-
     restart: unless-stopped
+    healthcheck:
+      test: curl --fail http://localhost:7700/health || exit 1
+      interval: 15s
+      retries: 10
+      start_period: 20s
+      timeout: 10s
   db:
     container_name: wanderer-db
-    build: ./db
+    image: flomp/wanderer-db
     depends_on:
       search:
-        condition: service_started
+        condition: service_healthy
     environment:
       <<: *cenv
     ports:
@@ -50,8 +55,10 @@ services:
       - ./data/pb_data:/pb_data
   web:
     container_name: wanderer-web
-    build: ./web
+    image: flomp/wanderer-web
     depends_on:
+      search:
+        condition: service_healthy
       db:
         condition: service_started
     environment:
