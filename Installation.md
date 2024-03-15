@@ -9,7 +9,7 @@ You can install these components in two ways.
 
 ## Docker
 
-This is the easiest and most convenient way to install wanderer. After cloning the repository you will find a [docker-compose.yml](https://github.com/Flomp/wanderer/blob/main/docker-compose.yml) file in the root directory that will install and run all necessary components by running `docker compose up -d --build`. 
+This is the easiest and most convenient way to install wanderer. After cloning the repository you will find a [docker-compose.yml](https://github.com/Flomp/wanderer/blob/main/docker-compose.yml) file in the root directory that will install and run all necessary components by running `docker compose up -d --build`. Please note that due to the [bootstrapping task](https://github.com/Flomp/wanderer/wiki/Installation#bootstrapping) the first start will take a little bit.
 
 ```docker-compose
 version: '3'
