@@ -7,7 +7,7 @@ wanderer allows you to upload and manage your trails. You can upload GPX files a
 After installing wanderer header over to `/register` and create a new account by entering your details.
 
 ## Create a new trail
-
+![New Trail](https://github.com/Flomp/wanderer/blob/main/docs/imgs/new_trail.png)
 Click on the "+ New Trail" button in the top right corner next to your user avatar. Next, upload a GPX file from your computer by clicking the "Upload GPX" button. After receiving the file, wanderer parses your file and automatically creates all waypoints that you recorded. Furthermore, it tries to find the closest to the starting point of your trail and fills in the "Location" field for you. You can now fill out the remaining basic info fields manually. Note that the "Name" field is required.
 
 > Setting the "Public" switch to on will allow other users to see your trail.
@@ -21,9 +21,9 @@ Finally, you can add entries to the summit log. This should be rather self-expla
 > Adding at least one summit log will mark the trail as "Completed" in the filtered trail list.
 
 ## Browsing trails
+![Screenshot of trail list](https://github.com/Flomp/wanderer/blob/main/docs/imgs/trail_list.png)
 
 wanderer offers two main ways to browse through your trail catalogue.
-
 ### Trail List
 This view is available at `/trails`. It displays all your trails in a simple grid. You can choose if you would like to display a trail in card or list form.
 
@@ -52,7 +52,7 @@ Clicking the "⋮" icon in the trail detail view allows you to perform one of th
 6. Delete the trail
 
 ## Lists
-
+![Screenshot of lists](https://github.com/Flomp/wanderer/blob/main/docs/imgs/lists.png)
 Lists allow you to further organise your trails. Over at `/lists` you can create, update and delete your custom lists. To add a trail to a list use the context menu in the trail detail view (see above). Removing a trail from a list works the same way.
 
 ## Profile
