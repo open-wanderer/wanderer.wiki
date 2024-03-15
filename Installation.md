@@ -21,11 +21,10 @@ x-common-env: &cenv
 services:
   search:
     container_name: wanderer-search
-    image: getmeili/meilisearch:v1.6.2
+    build: ./search
     environment:
       <<: *cenv
       MEILI_NO_ANALYTICS: true
-      MEILI_HTTP_PAYLOAD_SIZE_LIMIT: 150 Mb
     ports:
       - 7700:7700
     networks:
@@ -57,7 +56,7 @@ services:
         condition: service_started
     environment:
       <<: *cenv
-      ORIGIN: http://<URL where wanderer is reachable>
+      ORIGIN: http://localhost:3000
       PUBLIC_POCKETBASE_URL: http://db:8090
     ports:
       - "3000:3000"
@@ -127,7 +126,7 @@ export MEILI_URL=http://127.0.0.1:7700
 export MEILI_MASTER_KEY=CHANGE_ME!
 export PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090
 
-cd search && ./meilisearch --master-key $MEILI_MASTER_KEY --http-payload-size-limit '150 Mb' &
+cd search && ./meilisearch --master-key $MEILI_MASTER_KEY &
 cd db && ./pocketbase serve &
 cd web/build && node build &
 
