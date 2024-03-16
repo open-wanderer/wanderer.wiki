@@ -1,7 +1,7 @@
 # Installation
 
 wanderer consists of three components: 
-1. the frontend written in [SvelteKit](https://github.com/sveltejs/kit)
+1. the frontend written with [SvelteKit](https://github.com/sveltejs/kit)
 2. the backend, a custom [PocketBase](https://github.com/pocketbase/pocketbase) fork
 3. the index, a standard [meilisearch](https://github.com/meilisearch/meilisearch) application
 
@@ -117,11 +117,10 @@ This will create a binary in the `wanderer/db` folder. Verify that it is there.
 
 ### Web
 wanderer's frontend is written in SvelteKit. We first need to install all dependencies and build the project.
-```
+```bash
 cd wanderer/web
-npm ci
+npm ci --omit=dev
 npm run build
-npm prune --production
 ```
 
 This will create a directory `wanderer/web/build`. Verify that it is there.
@@ -132,7 +131,7 @@ To launch our three services we will use a small bash script. This ensures that 
 
 > Caution: Ensure that you change the `MEILI_MASTER_KEY` to a different value if you plan to use wanderer in a production environment.
 
-```
+```bash
 trap "kill 0" EXIT
 
 export MEILI_URL=http://127.0.0.1:7700
