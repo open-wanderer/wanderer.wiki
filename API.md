@@ -19,5 +19,5 @@ One common use case for wanderer's API is bulk uploading GPX files to create new
 ```bash
 curl --location --request PUT 'http://localhost:3000/api/v1/trail/upload' \
 --header 'Content-Type: application/gpx+xml' \
---data-binary 'my_trail.gpx'
+--data-binary '@my_trail.gpx'
 ```
