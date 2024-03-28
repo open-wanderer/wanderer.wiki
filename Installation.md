@@ -64,7 +64,9 @@ services:
     environment:
       <<: *cenv
       ORIGIN: http://localhost:3000
+      BODY_SIZE_LIMIT: Infinity
       PUBLIC_POCKETBASE_URL: http://db:8090
+      PUBLIC_DISABLE_SIGNUP: false
     ports:
       - "3000:3000"
     networks:
@@ -88,6 +90,10 @@ By default, wanderer uses two volumes. One for meilisearch indices and one for a
 The default configuration contains all necessary environment variables. However, there are more options that allow you to modify how the backend and index operate. For more details, you can take a look at the respective section of the [documentation](https://github.com/Flomp/wanderer/wiki/Configuration).
 
 > Caution: Ensure that you change the `MEILI_MASTER_KEY` to a different value if you plan to use wanderer in a production environment.
+
+### Updating
+
+To update all containers to a new version simply run `docker compose pull && docker compose up -d`. Make sure to read the changelog to check for breaking changes.
 
 ## From source
 
@@ -150,3 +156,8 @@ No matter which installation method you chose, you should now be able to access 
 
 ## Bootstrapping
 On the first launch, wanderer will create a rather large city index with over 200,000 entries in meilisearch. This process happens automatically but can take up to 2 minutes to complete. During this time the search functionality might not yet work properly. 
+
+
+### Updating
+
+To update wanderer to the newest version simply run `git pull origin main` and run the launch script. Make sure to read the changelog to check for breaking changes.
