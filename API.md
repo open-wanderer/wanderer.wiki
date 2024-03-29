@@ -21,3 +21,31 @@ curl --location --request PUT 'http://localhost:3000/api/v1/trail/upload' \
 --header 'Content-Type: application/gpx+xml' \
 --data-binary '@my_trail.gpx'
 ```
+
+## Auto-upload folder
+
+wanderer also supports bulk uploading of trails via an auto-upload folder. A cronjob fetches all files from this folder and uploads them automatically every 15 minutes. This feature is currently only available for docker installations. If you want to replicate it in a bare metal installation you will need to create your own cronjob using the `web/cron.sh` script.
+
+> ⚠️ Successfully uploaded files will be deleted from the auto-upload folder.
+
+> ℹ️ Currently only GPX files are supported
+
+### Configuration
+
+The following environment variables must be present in the `wanderer-web` docker container and set to valid values.
+
+| Environment Variable | Description                                                            | Default      |
+|----------------------|------------------------------------------------------------------------|--------------|
+| UPLOAD_FOLDER        | Path to the auto-upload folder                                         | /app/uploads |
+| UPLOAD_USER          | Username of the account that will be the author of the uploaded trails |              |
+| UPLOAD_PASSWORD      | Password of the account that will be the author of the uploaded trails |              |
+
+### Volume
+Make sure to mount the upload folder as a volume to your host system. The default `docker-compose.yml` already includes this volume. Ensure that the mapped value matches the one in the `UPLOAD_FOLDER` environment variable.
+
+### Manually run the upload job
+In case you do not want to wait until the next scheduled execution you can also run the job manually:
+
+```bash
+docker exec -it wanderer-web run-parts /etc/periodic/15min
+```
