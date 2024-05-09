@@ -11,6 +11,14 @@ wanderer's API uses cookie-based authentication. To receive an auth cookie send 
 }
 ```
 The cookie from the response can be sent in a subsequent request to authenticate it.
+### Example
+```bash
+curl --header "Content-Type: application/json" --request POST \
+--cookie-jar ./wanderer-credentials \
+--data '{"username":"MyUser","password":"mysecretpassword"}' \
+http://localhost:3000/api/v1/auth/login
+```
+
 
 ## Upload trails
 One common use case for wanderer's API is bulk uploading GPX files to create new trails. For that, the API provides a separate endpoint: `/trail/upload`. You must first log in to use the endpoint. Afterwards you can send a GPX file to the endpoint to let wanderer parse it an create a new trail in your collection. wanderer will try to infer as much information as possible from the file itself. All additional information can be added to the trail via the UPDATE [endpoint](https://github.com/Flomp/wanderer/wiki/API-Docs#post-update).
@@ -19,6 +27,7 @@ One common use case for wanderer's API is bulk uploading GPX files to create new
 ```bash
 curl --location --request PUT 'http://localhost:3000/api/v1/trail/upload' \
 --header 'Content-Type: application/gpx+xml' \
+--cookie './wanderer-credentials' \
 --data-binary '@my_trail.gpx'
 ```
 
