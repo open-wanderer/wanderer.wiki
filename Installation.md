@@ -122,7 +122,15 @@ go mod tidy && go build
 This will create a binary in the `wanderer/db` folder. Verify that it is there.
 
 ### Web
-wanderer's frontend is written in SvelteKit. We first need to install all dependencies and build the project.
+wanderer's frontend is written in SvelteKit. We first need to create an .env file in the `/web` folder.
+```
+PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090
+PUBLIC_DISABLE_SIGNUP=false
+MEILI_URL=http://127.0.0.1:7700
+PUBLIC_VALHALLA_URL=https://valhalla1.openstreetmap.de/route
+```
+Make sure to adjust the values according to your setup.
+Then we install all dependencies and build the project.
 ```bash
 cd wanderer/web
 npm ci --omit=dev
